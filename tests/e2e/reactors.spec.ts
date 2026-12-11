@@ -88,7 +88,8 @@ test("a card opens its details: tiers, levels and the Descendants it suits", asy
     "Burning Phase Reactor, Ultimate at level 100",
   );
   await expect(numbers).toContainText("Skill Power");
-  await expect(numbers).toContainText("Sub Attack Power");
+  // Sub Attack Power shows only when it's listed, and no reactor lists it (2026-12-11).
+  await expect(numbers.getByText("Sub Attack Power")).toHaveCount(0);
   await slider.fill("0");
   await expect(
     shown.getByLabel("Burning Phase Reactor, Ultimate at level 1"),

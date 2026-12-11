@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { RotateCw, X } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
@@ -29,7 +30,7 @@ const useReactorLevels = dataFileHook(readReactorLevels);
 /**
  * A reactor's details, opened in the index's grid as a row under its card's row (ADR
  * 0026): its tiers, boosts, the Descendants it suits, and Skill Power, Sub Attack Power
- * and enchant bonuses at every level. Keyed by reactor, so another starts afresh.
+ * (when NEXON's data has it) and enchant bonuses at every level. Keyed by reactor, so another starts afresh.
  */
 export function ReactorDetails({
   id,
@@ -350,7 +351,10 @@ function LevelView({
       </div>
       <dl
         aria-label={`${name} at level ${String(current.level)}`}
-        className="grid grid-cols-2 gap-3"
+        className={cn(
+          "grid gap-3",
+          current.subAttackPower !== null && "grid-cols-2",
+        )}
       >
         <div className="grid gap-1 rounded-xl border bg-card/40 p-3">
           <dt className="text-sm text-muted-foreground">Skill Power</dt>
@@ -358,12 +362,14 @@ function LevelView({
             {numberFormat.format(current.skillPower)}
           </dd>
         </div>
-        <div className="grid gap-1 rounded-xl border bg-card/40 p-3">
-          <dt className="text-sm text-muted-foreground">Sub Attack Power</dt>
-          <dd className="font-display text-2xl font-semibold tabular-nums">
-            {numberFormat.format(current.subAttackPower)}
-          </dd>
-        </div>
+        {current.subAttackPower === null ? null : (
+          <div className="grid gap-1 rounded-xl border bg-card/40 p-3">
+            <dt className="text-sm text-muted-foreground">Sub Attack Power</dt>
+            <dd className="font-display text-2xl font-semibold tabular-nums">
+              {numberFormat.format(current.subAttackPower)}
+            </dd>
+          </div>
+        )}
       </dl>
       {current.enchants.length === 0 ? null : (
         <div className="grid gap-2 rounded-xl border bg-card/40 p-4">

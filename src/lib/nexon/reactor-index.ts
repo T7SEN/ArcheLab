@@ -26,7 +26,8 @@ const reactorSchema = z.object({
       z.object({
         level: z.number().int().positive(),
         skill_atk_power: z.number(),
-        sub_skill_atk_power: z.number(),
+        // Null at every level of every reactor since about 2026-11-16 (read 2026-12-11).
+        sub_skill_atk_power: z.number().nullable(),
         enchant_effect: z.array(
           z.object({
             enchant_level: z.number().int().positive(),

@@ -17,7 +17,8 @@ export interface ReactorEnchant {
 export interface ReactorLevel {
   readonly level: number;
   readonly skillPower: number;
-  readonly subAttackPower: number;
+  /** Null when NEXON's data leaves it blank; the details then leave it out. */
+  readonly subAttackPower: number | null;
   /** Lowest enchant level first. */
   readonly enchants: readonly ReactorEnchant[];
 }
@@ -52,7 +53,8 @@ function isLevel(value: unknown): value is ReactorLevel {
   return (
     typeof level.level === "number" &&
     typeof level.skillPower === "number" &&
-    typeof level.subAttackPower === "number" &&
+    (typeof level.subAttackPower === "number" ||
+      level.subAttackPower === null) &&
     Array.isArray(level.enchants) &&
     level.enchants.every(isEnchant)
   );

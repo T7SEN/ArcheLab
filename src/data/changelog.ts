@@ -81,6 +81,20 @@ export function nextChangelogVersion(
 
 export const changelog: readonly ChangelogEntry[] = [
   {
+    date: "2026-12-11",
+    version: "1.2.1",
+    title: "Reactor details fix",
+    summary: "Reactor details without a blank Sub Attack Power.",
+    groups: [
+      {
+        title: "Fixes",
+        items: [
+          "Reactor details no longer show Sub Attack Power, which isn't listed for any reactor right now.",
+        ],
+      },
+    ],
+  },
+  {
     date: "2026-10-19",
     version: "1.2.0",
     title: "Game info pages and a grouped database",

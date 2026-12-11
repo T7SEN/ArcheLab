@@ -16,6 +16,11 @@ const details = (page: Page, name: string) =>
   cards(page).getByRole("region", { name, exact: true });
 const count = (page: Page) =>
   page.getByText(/^[\d,]+( of [\d,]+)? Core Materials$/);
+/** The number of every Core Material, the last number in the count. */
+const total = async (page: Page) => {
+  const numbers = ((await count(page).textContent()) ?? "").match(/[\d,]+/g);
+  return Number((numbers?.at(-1) ?? "").replaceAll(",", ""));
+};
 
 test("every Core Material is listed, Ultimate first, more drawn as the page scrolls", async ({
   page,
@@ -24,7 +29,10 @@ test("every Core Material is listed, Ultimate first, more drawn as the page scro
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Core Materials",
   );
-  await expect(count(page)).toHaveText("469 Core Materials");
+  // Game updates add Core Materials, so the total has a floor rather than a fixed
+  // number: 469 on 2026-10-18, 475 on 2026-12-11.
+  await expect(count(page)).toHaveText(/^[\d,]+ Core Materials$/);
+  expect(await total(page)).toBeGreaterThanOrEqual(469);
   const items = cards(page).locator(":scope > li");
   // A batch of 60 at first (`cardBatch`).
   await expect(items).toHaveCount(60);
@@ -49,7 +57,9 @@ test("Tier, For and the search keep the materials asked for", async ({
     .getByRole("button", { name: "Ultimate" })
     .click();
   await expect(page).toHaveURL(/\?tier=ultimate$/);
-  await expect(count(page)).toHaveText("162 of 469 Core Materials");
+  // The Ultimate ids are kept in `src/data/core-materials.ts`, so their number is fixed.
+  await expect(count(page)).toHaveText(/^162 of [\d,]+ Core Materials$/);
+  expect(await total(page)).toBeGreaterThanOrEqual(469);
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page

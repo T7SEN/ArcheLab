@@ -128,6 +128,29 @@ describe("reactorGroups", () => {
     });
   });
 
+  it("keeps a level whose Sub Attack Power is blank, as null", () => {
+    const blank = reactorGroups(
+      [
+        reactorOf({
+          reactor_id: "245002082",
+          reactor_tier_id: "Tier3",
+          reactor_skill_power: [
+            {
+              level: 1,
+              skill_atk_power: 21.538,
+              sub_skill_atk_power: null,
+              enchant_effect: [],
+              skill_power_coefficient: [],
+            },
+          ],
+        }),
+      ],
+      stats,
+      descendants,
+    ).at(0);
+    expect(blank?.versions.at(0)?.levels.at(0)?.subAttackPower).toBeNull();
+  });
+
   it("lists the Descendants with a skill of both its attribute and Arche type", () => {
     expect(phase?.descendants.map((entry) => entry.slug)).toEqual(["blair"]);
   });

@@ -3,7 +3,7 @@
 ## Code path
 
 1. `src/lib/nexon/reactor-index.ts` (server-only) fetches `reactor.json` once per build worker with `stat.json` (`fetchStats` in `shared-sets.ts`) and each Descendant's skill types (`fetchDescendantSkillTypes` in `descendant-page.ts`). `reactorGroups` shapes plain data:
-   - one group per reactor name, A–Z, with a slug from `slugOf`, its tiers highest first, each with its art and its levels (Skill Power, Sub Attack Power, enchant bonuses named from `stat.json`), lowest first;
+   - one group per reactor name, A–Z, with a slug from `slugOf`, its tiers highest first, each with its art and its levels (Skill Power, Sub Attack Power or null where NEXON leaves it blank, enchant bonuses named from `stat.json`), lowest first;
    - its boosts, named from `stat.json`, and the attribute and Arche type they boost: a boost's stat name less " Skill Power Boost Ratio", kept when a Descendant's skill uses that word;
    - the Descendants it suits, newest first (`reactorMatch`): one skill of both; or an Arche type T7SEN found in game (`extraArcheTypes`, from `arche-types.ts`) when all their skills have the reactor's attribute, (Raven's Singular). Such a Descendant shows like any other: no note, and on its page the reactor's card has no "Matches" line, since no skill of both is listed.
    `fetchReactorGroups` memoizes it; the index, the data files, Descendant pages, the layout (palette) and the home page all read it.
