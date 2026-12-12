@@ -163,7 +163,10 @@ test.describe("at 09:30 UTC", () => {
     await expect(
       stages.getByRole("heading", { level: 3, name: /^Challenge Stage 1/ }),
     ).toBeVisible();
-    await expect(stages).toContainText("Core Amplifier");
+    // Game updates change what a stage gives, so the test asks for a reward, not a
+    // name: Challenge Stage 1 gave Core Amplifier on 2026-11-16, and Ancestors Module
+    // Loot and Superconductive Cooling Unit on 2026-12-11.
+    await expect(stages.getByRole("listitem").first()).toBeVisible();
   });
 
   test("the navbar, the Database page, drop places and the search lead to the page", async ({
